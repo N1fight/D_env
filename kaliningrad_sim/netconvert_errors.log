@@ -1,0 +1,243 @@
+Warning: The referenced geometry information (ref='539546543') is not known
+Warning: The referenced geometry information (ref='9236002765') is not known
+Warning: The referenced geometry information (ref='2349916963') is not known
+Warning: The referenced geometry information (ref='1552696972') is not known
+Warning: The referenced geometry information (ref='4451986283') is not known
+Warning: Ignoring track count 2 for edge '60207297'.
+Warning: Ignoring track count 2 for edge '60208026'.
+Warning: Ignoring track count 2 for edge '60208031'.
+Warning: Ignoring track count 2 for edge '61412869'.
+Warning: Ignoring track count 2 for edge '62173873'.
+Warning: Discarding unknown compound 'route.junction' in type 'highway.primary|route.junction' (first occurrence for edge '4568931').
+Warning: Discarding unknown compound 'usage.main' in type 'railway.rail|usage.main' (first occurrence for edge '26167457').
+Warning: Discarding unknown compound 'usage.main' in type 'railway.tram|usage.main' (first occurrence for edge '40518042').
+Warning: Discarding unknown compound 'route.junction' in type 'highway.residential|route.junction' (first occurrence for edge '41821182').
+Warning: Discarding unknown compound 'route.junction' in type 'highway.secondary|route.junction' (first occurrence for edge '41864929').
+Warning: Discarding way '42401662' because it has only 1 node(s)
+Warning: Discarding unusable type 'waterway.drain' (first occurrence for edge '44017382').
+Warning: Discarding way '44431668' because it has only 1 node(s)
+Warning: Discarding way '44601660' because it has only 1 node(s)
+Warning: Discarding unusable type 'waterway.stream' (first occurrence for edge '51342387').
+Warning: Discarding unusable type 'railway.disused|service.spur|usage.industrial' (first occurrence for edge '52173935').
+Warning: Discarding unusable type 'railway.platform' (first occurrence for edge '52517131').
+Warning: Discarding unusable type 'railway.abandoned' (first occurrence for edge '53169837').
+Warning: Discarding way '53370755' because it has only 1 node(s)
+Warning: Discarding way '53371754' because it has only 1 node(s)
+Warning: Removing pt stop '10167232099' on non existing edge '54420128#1'.
+Warning: Removing pt stop '10167232100' on non existing edge '54420128#4'.
+Warning: Removing pt stop '10167297517' on non existing edge '54420128#3'.
+Warning: Removing pt stop '10167297518' on non existing edge '1023939727'.
+Warning: Removing pt stop '10167297519' on non existing edge '1023939725'.
+Warning: Platform '97263114' in relation: '1398836' is given as polygon, which currently is not supported.
+Warning: PT line in relation 2984483 with no stops ignored. Probably OSM file is incomplete.
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '4102995'.
+Warning: Ignoring restriction relation '6730855' with unknown type.
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '9308538'.
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '9308542'.
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '9308566'.
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '9308568'.
+Warning: No node found for reference '2514838656' in relation '9800170'.
+Warning: Ignoring restriction relation '9800170' with unknown via.
+Warning: No node found for reference '2514838656' in relation '9800171'.
+Warning: Ignoring restriction relation '9800171' with unknown via.
+Warning: No way found for reference '960874098' in relation '10066956'
+Warning: No way found for reference '960874097' in relation '10066956'
+Warning: Ignoring restriction relation '10066956' with unknown to-way.
+Warning: Ignoring restriction relation '10066956' with unknown via.
+Warning: No way found for reference '741879573' in relation '10256439'
+Warning: No node found for reference '4946730235' in relation '10256439'.
+Warning: Ignoring restriction relation '10256439' with unknown from-way.
+Warning: Ignoring restriction relation '10256439' with unknown via.
+Warning: No node found for reference '2026385467' in relation '11005139'.
+Warning: Ignoring restriction relation '11005139' with unknown via.
+Warning: from-edge '852197375' of restriction relation could not be determined
+Warning: from-edge '740112971' of restriction relation could not be determined
+Warning: from-edge '852197375' of restriction relation could not be determined
+Warning: from-edge '852197376' of restriction relation could not be determined
+Warning: from-edge '852197376' of restriction relation could not be determined
+Warning: No node found for reference '539546543' in relation '12694157'.
+Warning: No way found for reference '960874106' in relation '12912799'
+Warning: No way found for reference '960874095' in relation '12912799'
+Warning: Ignoring restriction relation '12912799' with unknown from-way.
+Warning: PT line 'Автобус № 3: улица Брусничная => улица Олега Кошевого' in relation 13094982 has a gap of 4 stops, only keeping first part.
+Warning: PT line 'Автобус № 11: Октябрьский остров => улица Павлика Морозова' in relation 13098377 has a gap of 8 stops, only keeping first part.
+Warning: PT line 'Автобус № 11: улица Павлика Морозова => остров Октябрьский' in relation 13098378 has a gap of 4 stops, only keeping first part.
+Warning: PT line 'Автобус № 72: посёлок Западный => завод Янтарь' in relation 13110733 has a gap of 8 stops, only keeping first part.
+Warning: PT line 'Автобус № 72: завод Янтарь => посёлок Западный' in relation 13110734 has a gap of 8 stops, only keeping first part.
+Warning: Ignoring restriction relation '13842292' with unknown from-way.
+Warning: to-edge '1103654304' of restriction relation could not be determined
+Warning: Ignoring restriction relation '14693309' with unknown to-way.
+Warning: Via-node '11545618082' was not instantiated
+Warning: Could not determine cross product for edge '1110288580'.
+Warning: Could not determine cross product for edge '989385901'.
+Warning: Could not determine cross product for edge '389695123'.
+Warning: Could not determine cross product for edge '110676219#0'.
+Warning: Could not determine cross product for edge '1111048100#0'.
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '1227888761' (ул. Олега Кошевого (конечная)). Thus, it will be removed!
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '1241749242' (Универмаг Южный). Thus, it will be removed!
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '1329561616' (ул. Гоголя). Thus, it will be removed!
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '1329561617' (ул. Гоголя). Thus, it will be removed!
+Warning: Could not find corresponding edge or compatible lane for free-floating pt stop '2105719019' (Международный автовокзал). Thus, it will be removed!
+Warning: Cannot revise pt stop localization for pt line '1184474', which has no route edges. Ignoring!
+Warning: Removed invalid stop '11641518746' from line '1184474'.
+Warning: Removed invalid stop '2012751813' from line '1184474'.
+Warning: Cannot revise pt stop localization for pt line '1203713', which has no route edges. Ignoring!
+Warning: Removed invalid stop '2012751819' from line '1203713'.
+Warning: Removed invalid stop '2010693424' from line '1203713'.
+Warning: Removed invalid stop '2012751815' from line '1203713'.
+Warning: Cannot assign stop 10155759410 on edge '1110138492' to pt line '13094870'. Ignoring!
+Warning: PT stop '10155796233' has been moved to edge '-982785625'.
+Warning: PT stop '9087894567' has been moved to edge '-982785636'.
+Warning: PT stop '10155759407' has been moved to edge '-1110138488'.
+Warning: PT stop '4110066946' has been moved to edge '-42348574'.
+Warning: PT stop '10160791374' has been moved to edge '210722198'.
+Warning: Cannot assign stop 10157085188 on edge '1110288579' to pt line '13098493'. Ignoring!
+Warning: Cannot assign stop 10158396419 on edge '1110435301' to pt line '13100976'. Ignoring!
+Warning: Cannot assign stop 10160838047 on edge '1110664403' to pt line '13103054'. Ignoring!
+Warning: Could not assign stop '10167297517' to pt line '13103171' (closest edge '987916749#1', distance 145.78). Ignoring!
+Warning: Could not assign stop '10167297518' to pt line '13103171' (closest edge '987916749#1', distance 309.39). Ignoring!
+Warning: Could not assign stop '10167297519' to pt line '13103171' (closest edge '852197374', distance 279.18). Ignoring!
+Warning: Could not assign stop '10167297519' to pt line '13103172' (closest edge '-852197374', distance 279.81). Ignoring!
+Warning: Could not assign stop '9131424618' to pt line '13103172' (closest edge '-852197374', distance 269.33). Ignoring!
+Warning: Cannot assign stop 1152960060 on edge '1110632497' to pt line '13106966'. Ignoring!
+Warning: Cannot revise pt stop localization for pt line '16874331', which has no route edges. Ignoring!
+Warning: Cannot revise pt stop localization for pt line '16898574', which has no route edges. Ignoring!
+Warning: Cannot revise pt stop localization for pt line '16898575', which has no route edges. Ignoring!
+Warning: Converting invalid rail_crossing to priority junction '10011523030'.
+Warning: Converting invalid rail_crossing to priority junction '10011523055'.
+Warning: Converting invalid rail_crossing to priority junction '10011523056'.
+Warning: Converting invalid rail_crossing to priority junction '10119693935'.
+Warning: Converting invalid rail_crossing to priority junction '10164745610'.
+Warning: Converting invalid rail_crossing to traffic_light at junction '1059528691'.
+Warning: Converting invalid rail_crossing to traffic_light at junction '11822731370'.
+Warning: Converting invalid rail_crossing to traffic_light at junction '7492589730'.
+Warning: Converting invalid rail_crossing to traffic_light at junction '9066107665'.
+Warning: Reducing junction cluster 10099250197,13624896135,13624896141,13624896145 (parallel incoming 1486279638#1,1486279640).
+Warning: Not joining junctions 5514729205,5514729215 (parallel incoming -574564168#2,-574564174#1).
+Warning: Reducing junction cluster 10164745608,10164745609,10164745611,11847865293,11847865299,11847865302,11847865303,11847865304,11847865305,11847865307,2922975325,2922975328,2926440640,2926440641,2926440647,3402740264,3789394907,4459084288,4595638430,691766399 (parallel incoming -54989252#1,143207757#0).
+Warning: Not joining junctions 10250768656,10250768657,1679230941,1679230947,28814416,2979388883,2979388891,2979388893,2979388894,2979388900,4597921784,4597921788,528206166,7809387544,9073176618,9073176624,9073176626,9073176627,9073177619,9073316918,9073317020,9073317117,9073317118,9073317317,9170904707,9170931714 (parallel incoming 980859165,983859264#0).
+Warning: Not joining junctions 10255483963,10818990184,10818990185,10818990193,10818990200,2429905345,2664703561,282539228,534451351,9073176620,9073176817 (7 incoming edges).
+Warning: Reducing junction cluster 11817039792,4223305024,550130527,766837422 (6 incoming edges).
+Warning: Not joining junctions 1036365393,5514738699 (parallel incoming -107217871#1,574573790).
+Warning: Not joining junctions 1059444958,1059703121,2704456867,534690694,9074238447 (only 1 entry node).
+Warning: Reducing junction cluster 1074836921,12737152052,1928650605,2937875644,2937875649,2937875652,2937875659,4597917096,506698743,9067180145,9067180331,9067180424 (parallel outgoing -1373161782,256122782#0).
+Warning: Reducing junction cluster 1085361961,11016354741,11637971898 (parallel incoming 1069220615,1186029936).
+Warning: Could not re-assign pt stop '-6537072672' after replacing edge '-1110288586'.
+Warning: Ambiguity in turnarounds computation at junction '10827222925'.
+Warning: Ambiguity in turnarounds computation at junction '1127673729'.
+Warning: Ambiguity in turnarounds computation at junction '1127673912'.
+Warning: Ambiguity in turnarounds computation at junction '1144298056'.
+Warning: Ambiguity in turnarounds computation at junction '1179493728'.
+Warning: Found angle of 106.83 degrees at edge '-1125396764#1', segment 1.
+Warning: Found sharp turn with radius 7.49 at the start of edge '-1370382531#0'.
+Warning: Found sharp turn with radius 1.08 at the end of edge '-1372756583#1'.
+Warning: Found sharp turn with radius 1.88 at the start of edge '-144329644#0'.
+Warning: Found sharp turn with radius 1.88 at the end of edge '-144329645'.
+Warning: Found sharp turn with radius 8.34 at the start of edge '-205433914#2'.
+Warning: Found angle of 107.79 degrees at edge '-565171021#0', segment 0.
+Warning: Found angle of 106.83 degrees at edge '1125396764#1', segment 0.
+Warning: Found angle of 121.28 degrees at edge '126785874#1', segment 8.
+Warning: Found angle of 121.28 degrees at edge '1446581662', segment 0.
+Warning: Shape for junction '1928650930' has distance 22.76 to its given position.
+Warning: Shape for junction '1928650945' has distance 29.77 to its given position.
+Warning: Shape for junction '28809604' has distance 39.86 to its given position.
+Warning: Shape for junction '3948746546' has distance 48.57 to its given position.
+Warning: Shape for junction '583820817' has distance 21.38 to its given position.
+Warning: Converting invalid rail_crossing to traffic_light at junction 'cluster_10011669783_2986815639_597340964_9066790922_#1more'.
+Warning: Replacing loaded roundabout '106743317#0 106743317#1 256687158 257727083 41865147 445282392 993622763 993622764' with '106743317#0 106743317#1 256687158 257727083 41865147 993622763 993622764'.
+Warning: Replacing loaded roundabout '106615339 106743311 106743321 41864929 669215950 993622756 993622757' with '106615339 106743311 106743321 41864929 669215950'.
+Warning: Replacing loaded roundabout '106743313 106743316 257727084 257727085 445282393 445785581 53370000#0 53370000#1' with '106743316 257727084 257727085 445282393 445785581 53370000#0 53370000#1'.
+Warning: Replacing loaded roundabout '1288435999 1288436000 1288436001 1288436002 520950077#0 520950077#1 520950077#2' with '1288435999 1288436000 1288436001 1288436002 520950077#1 520950077#2'.
+Warning: Replacing loaded roundabout '294349049 735094027 735094028 735094029' with '294349049 735094028 735094029'.
+Warning: Lane '-1376117397_0' is not connected from any incoming edge at junction '12741525742'.
+Warning: Lane '1232534070#0_0' is not connected from any incoming edge at junction '282539228'.
+Warning: Lane '1376117397_0' is not connected from any incoming edge at junction '12741525741'.
+Warning: Lane '41806234#0_0' is not connected from any incoming edge at junction 'cluster_13052109480_516008579'.
+Warning: Lane '693293337_0' is not connected from any incoming edge at junction '6508617514'.
+Warning: The rail crossing '10164745601' does not have any roads.
+Warning: The rail crossing '10164745604' does not have any roads.
+Warning: The rail crossing '11011693151' does not have any roads.
+Warning: The rail crossing '11847865293' does not have any roads.
+Warning: The rail crossing '11847865297' does not have any roads.
+Warning: The traffic light 'cluster_10101216626_12737152027_12737152029_12737152030_#30more' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light 'cluster_10101216626_12737152027_12737152029_12737152030_#30more' has a high cycle time of 300.00.
+Warning: Minor green from edge '1373161774#0' to edge '982712320#1' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: Minor green from edge '1372382285#3' to edge '41821184#1' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: Minor green from edge '1373161749#0' to edge '1009187040' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: Minor green from edge '1372382285#5' to edge '1373161729' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: The traffic light 'joinedS_28814416_2979388891_2979388893_2979388894_#8more' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light 'joinedS_28814416_2979388891_2979388893_2979388894_#8more' has a high cycle time of 333.00.
+Warning: The traffic light 'joinedS_2922975325_2922975328_2926440641_2926440647_#4more' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light 'joinedS_2922975325_2922975328_2926440641_2926440647_#4more' has a high cycle time of 385.00.
+Warning: Minor green from edge '1373161770#0' to edge '42446274#1' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: Speed of straight connection '86338090_0->-249685023_0' reduced by 5.59 due to turning radius of 50.31 (length=21.21, angle=39.55).
+Warning: Speed of turning connection '86338090_1->107300744_1' reduced by 22.32 due to turning radius of 5.41 (length=10.03, angle=139.61).
+Warning: Speed of straight connection '993096155#1_0->993096155#2_0' reduced by 5.37 due to turning radius of 23.22 (length=2.00, angle=20.17).
+Warning: Speed of straight connection '-52276459_0->1120996269_0' reduced by 10.14 due to turning radius of 26.56 (length=3.92, angle=23.72).
+Warning: Speed of straight connection '1186028364_1->1186028363_0' reduced by 19.12 due to turning radius of 18.37 (length=5.82, angle=33.99).
+Warning: Connection '1252912273#1_0->1135120092#0_0' is only 0.08m short.
+Warning: Intersecting left turns at junction 'cluster_1029757866_1371026644' from lane '97801186_0' and lane '-122779166_0' (increase junction radius to avoid this).
+Warning: Intersecting left turns at junction 'cluster_10579151196_10579151198_10579151207_10579151215_#25more' from lane '980011191_0' and lane '43570906#0_3' (increase junction radius to avoid this).
+Warning: Intersecting left turns at junction 'cluster_10720694565_9119614113_9119614114' from lane '107444059#1_0' and lane '-986605046_0' (increase junction radius to avoid this).
+Warning: Connection '1011113118#1_0->-1370697599_0' is only 0.04m short.
+Warning: Connection '1370382522#2_0->1304316082#0_0' is only 0.00m short.
+Warning: Intersecting left turns at junction 'cluster_12622922831_12622922832' from lane '78627763#5_0' and lane '-1363286857#0_0' (increase junction radius to avoid this).
+Warning: Intersecting left turns at junction 'cluster_1404553753_1404553762' from lane '293457231#4_0' and lane '126785891_0' (increase junction radius to avoid this).
+Warning: The traffic light 'joinedS_2922975325_2922975328_2926440641_2926440647_#4more' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light 'joinedS_2922975325_2922975328_2926440641_2926440647_#4more' has a high cycle time of 385.00.
+Warning: The traffic light 'cluster_10579151196_10579151198_10579151207_10579151215_#25more' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light 'cluster_10579151196_10579151198_10579151207_10579151215_#25more' has a high cycle time of 250.00.
+Warning: Could not find corresponding edge or compatible lane for pt stop '-6537072672' (улица Красная). Thus, it will be removed!
+Warning: Could not determine vehicle class for public transport line of type 'share_taxi'.
+Warning: Could not determine vehicle class for public transport line of type 'share_taxi'.
+Warning: Could not determine vehicle class for public transport line of type 'share_taxi'.
+Warning: Could not determine vehicle class for public transport line of type 'share_taxi'.
+Warning: Could not determine vehicle class for public transport line of type 'share_taxi'.
+Warning: Stop '-10155796252' named 'бульвар Франца Лефорта' from line '13098249' on edge '-291293262#1' is not part of the route downstream of the previous stop.
+Warning: Stop '10167297523' named 'Белорусская улица' from line '13103171' on edge '981180469' is not part of the route.
+Warning: Stop '10160403761' named 'Спортивная улица' from line '13109792' on edge '239298310#8' is not part of the route.
+Warning: Removed stop '-6537072672' named 'улица Красная' from line '13110569' because edge '-1110288586' is missing.
+Warning: Stop '-10157107052' named 'Школа № 56' from line '13110570' on edge '-989385913' is not part of the route downstream of the previous stop.
+Warning: Stop '9028911117' named 'улица Дзержинского' from line '13118859' on edge '570723938#1' is not part of the route downstream of the previous stop.
+Warning: Removed 374 pt stops because they could not be assigned to the network
+Warning: 135 total messages of type: Ambiguity in turnarounds computation at junction '%'.
+Warning: 15 total messages of type: Cannot assign stop % on edge '%' to pt line '%'. Ignoring!
+Warning: 56 total messages of type: Cannot revise pt stop localization for pt line '%', which has no route edges. Ignoring!
+Warning: 378 total messages of type: Converting invalid rail_crossing to priority junction '%'.
+Warning: 43 total messages of type: Converting invalid rail_crossing to traffic_light at junction '%'.
+Warning: 12 total messages of type: Could not assign stop '%' to pt line '%' (closest edge '%', distance %). Ignoring!
+Warning: 12 total messages of type: Could not determine cross product for edge '%'.
+Warning: 19 total messages of type: Could not determine vehicle class for public transport line of type '%'.
+Warning: 8 total messages of type: Could not find corresponding edge or compatible lane for free-floating pt stop '%' (%). Thus, it will be removed!
+Warning: 38 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').
+Warning: 27 total messages of type: Discarding unusable type '%' (first occurrence for edge '%').
+Warning: 77 total messages of type: Discarding way '%' because it has only % node(s)
+Warning: 8 total messages of type: Found angle of % degrees at edge '%', segment %.
+Warning: 26 total messages of type: Found sharp turn with radius % at the % of edge '%'.
+Warning: 14 total messages of type: Ignoring restriction relation '%' with unknown via.
+Warning: 59 total messages of type: Ignoring restriction relation '%'.
+Warning: 10 total messages of type: Ignoring track count % for edge '%'.
+Warning: 26 total messages of type: Intersecting left turns at junction '%' from lane '%' and lane '%' (increase junction radius to avoid this).
+Warning: 18 total messages of type: Minor green from edge '%' to edge '%' exceeds %m/s. Maybe a left-turn lane is missing.
+Warning: 12 total messages of type: No node found for reference '%' in relation '%'.
+Warning: 6 total messages of type: No way found for reference '%' in relation '%'
+Warning: 58 total messages of type: Not joining junctions % (%).
+Warning: 6 total messages of type: PT line '%' in relation % has a gap of % stops, only keeping first part.
+Warning: 17 total messages of type: PT stop '%' has been moved to edge '%'.
+Warning: 40 total messages of type: Reducing junction cluster % (%).
+Warning: 142 total messages of type: Removed invalid stop '%' from line '%'.
+Warning: 404 total messages of type: Removing pt stop '%' on non existing edge '%'.
+Warning: 6 total messages of type: Shape for junction '%' has distance % to its given position.
+Warning: 100 total messages of type: Speed of % connection '%' reduced by % due to turning radius of % (length=%, angle=%).
+Warning: 9 total messages of type: Stop '%' named '%' from line '%' on edge '%' is %.
+Warning: 67 total messages of type: The rail crossing '%' does not have any roads.
+Warning: 7797 total messages of type: The referenced geometry information (ref='%') is not known
+Warning: 6 total messages of type: The traffic light '%' cannot be adapted to a cycle time of %.
+Warning: 6 total messages of type: The traffic light '%' has a high cycle time of %.
+Warning: 42 total messages of type: direction of restriction relation could not be determined%
+Warning: 15 total messages of type: from-edge '%' of restriction relation could not be determined
