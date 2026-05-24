@@ -1,39 +1,39 @@
 """
 traffic_env.py
 ==============
-Gymnasium-compatible RL Environment for mixed-mode SUMO traffic simulation.
+Среда RL, совместимая с Gymnasium, для смешанной транспортной симуляции SUMO.
 
-Extended from the passenger-only version to support buses and trams, with
-Transit Signal Priority (TSP) reward shaping.
+Расширение версии только для легковых автомобилей с поддержкой автобусов и трамваев,
+а также формированием вознаграждения с приоритетом транзита (Transit Signal Priority, TSP).
 
-Observation space
+Пространство наблюдений
 -----------------
-For each signalised intersection (TLS) the agent receives:
+Для каждого светофорированного пересечения (TLS) агент получает:
 
-    [queue_car_0  … queue_car_N,    normalised halting passenger vehicles
-     queue_pt_0   … queue_pt_N,     normalised halting public-transport vehicles
-                                     (buses + trams combined per lane)
-     wait_car_0   … wait_car_N,     normalised car waiting time per lane
-     wait_pt_0    … wait_pt_N,      normalised PT waiting time per lane
-     phase_oh_0   … phase_oh_P]     one-hot current phase
+    [queue_car_0  … queue_car_N,    нормализованные остановившиеся легковые ТС
+     queue_pt_0   … queue_pt_N,     нормализованные остановившиеся ТС общественного транспорта
+                                    (автобусы + трамваи, объединённые по полосам)
+     wait_car_0   … wait_car_N,     нормализованное время ожидания легковых ТС по полосам
+     wait_pt_0    … wait_pt_N,      нормализованное время ожидания ОТ по полосам
+     phase_oh_0   … phase_oh_P]     one-hot кодировка текущей фазы
 
-All lane arrays are zero-padded to MAX_LANES_PER_TLS.
-Total dimension = N_tls × (4 × MAX_LANES_PER_TLS + N_phases_per_tls).
+Все массивы полос дополняются нулями до MAX_LANES_PER_TLS.
+Общая размерность = N_tls × (4 × MAX_LANES_PER_TLS + N_phases_per_tls).
 
-Action space
-------------
-Unchanged: Discrete(num_phases) per intersection.
+Пространство действий
+-------------
+Не изменилось: Discrete(num_phases) для каждого перекрёстка.
 
-Reward
+Вознаграждение
 ------
     r = w_wait  × ΔW_car
       + w_queue × ΔQ_total
       + w_tp    × T
-      + Σ TSP_penalty(bus_i)   for buses waiting > TSP_THRESHOLD seconds
-      + Σ TSP_penalty(tram_j)  for trams waiting > TSP_THRESHOLD seconds
+      + Σ TSP_penalty(bus_i)   для автобусов, ожидающих > TSP_THRESHOLD секунд
+      + Σ TSP_penalty(tram_j)  для трамваев, ожидающих > TSP_THRESHOLD секунд
 
-TSP penalties give the agent an incentive to prioritise public transport,
-which is standard practice in modern adaptive signal control systems.
+Штрафы TSP дают агенту стимул приоритизировать общественный транспорт,
+что является стандартной практикой в современных адаптивных системах управления светофорами.
 """
 
 from __future__ import annotations
@@ -65,61 +65,61 @@ from config import (
 from metrics_collector import EpisodeMetrics, MetricsCollector
 from sumo_utils import find_binary
 
-# SUMO vClass strings used to identify public-transport vehicles
+# Строковые константы vClass SUMO, используемые для идентификации ТС общественного транспорта
 _PT_CLASSES = {"bus", "tram", "rail_urban", "rail"}
 
 
 # ---------------------------------------------------------------------------
-# Dataclass: per-step info dict
+# Датакласс: информационная структура для каждого шага
 # ---------------------------------------------------------------------------
 
 @dataclass
 class StepInfo:
     """
-    Auxiliary information returned alongside each ``step()`` call.
+    Вспомогательная информация, возвращаемая вместе с каждым вызовом ``step()``.
 
-    Consumed by the Testing Suite and logged to the Database module.
-    The ``pt_waiting`` and ``tsp_penalty`` fields are new in the multimodal
-    version and reflect public-transport-specific metrics.
+    Используется тестовым набором и записывается в модуль Database.
+    Поля ``pt_waiting`` и ``tsp_penalty`` являются новыми в мультимодальной
+    версии и отражают метрики, специфичные для общественного транспорта.
     """
     step:             int   = 0
-    total_waiting:    float = 0.0   # sum of waiting times: all vehicles
-    pt_waiting:       float = 0.0   # sum of waiting times: buses + trams only
-    tsp_penalty:      float = 0.0   # TSP penalty component of reward this step
-    total_queue:      float = 0.0   # halting vehicles: all classes
+    total_waiting:    float = 0.0   # суммарное время ожидания: все ТС
+    pt_waiting:       float = 0.0   # суммарное время ожидания: только автобусы + трамваи
+    tsp_penalty:      float = 0.0   # компонента TSP штрафа вознаграждения на этом шаге
+    total_queue:      float = 0.0   # остановившиеся ТС: все классы
     vehicles_arrived: int   = 0
     vehicles_running: int   = 0
     tls_ids:          list  = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
-# Main environment class
+# Основной класс среды
 # ---------------------------------------------------------------------------
 
 class KaliningradTrafficEnv:
     """
-    Gymnasium-style environment for RL-based mixed-mode traffic light control.
+    Среда в стиле Gymnasium для RL-управления смешанным транспортным потоком.
 
-    Supports passenger cars, buses, and trams.  Transit Signal Priority (TSP)
-    is implemented as additional reward shaping terms that penalise holding
-    public-transport vehicles at red lights beyond ``config.TSP_THRESHOLD``
-    seconds.
+    Поддерживает легковые автомобили, автобусы и трамваи. Приоритет транзита (TSP)
+    реализован как дополнительные слагаемые в функции вознаграждения, которые штрафуют
+    удержание ТС общественного транспорта на красном свете дольше, чем
+    ``config.TSP_THRESHOLD`` секунд.
 
-    Parameters
+    Параметры
     ----------
     sumo_home : Path
-        Validated SUMO installation root.
+        Проверенный корневой каталог установки SUMO.
     use_gui : bool
-        Launch sumo-gui instead of headless sumo.
+        Запускать sumo-gui вместо консольного sumo.
     port : int
-        TraCI TCP port.
+        TCP-порт TraCI.
     step_length : float
-        Simulation time per simulationStep() call (seconds).
+        Время симуляции на один вызов simulationStep() (секунды).
     action_step : int
-        Number of simulation steps between agent decisions.
+        Количество шагов симуляции между решениями агента.
     enable_tsp : bool
-        If True (default) include TSP penalty terms in the reward signal.
-        Set to False for ablation studies comparing plain vs TSP-aware agents.
+        Если True (по умолчанию) включать TSP-штрафы в сигнал вознаграждения.
+        Установите False для абляционных исследований (сравнение простого агента и агента с TSP).
     """
 
     metadata = {"render_modes": ["human"]}
@@ -144,7 +144,7 @@ class KaliningradTrafficEnv:
         self._traci   = self._import_traci()
         self._process: subprocess.Popen | None = None
 
-        # Populated after reset()
+        # Заполняется после reset()
         self._tls_ids:    list[str]      = []
         self._tls_phases: dict[str, int] = {}
         self._sim_step:   int   = 0
@@ -158,19 +158,19 @@ class KaliningradTrafficEnv:
         self._metrics = MetricsCollector()
 
     # ------------------------------------------------------------------
-    # Gym interface
+    # Интерфейс Gym
     # ------------------------------------------------------------------
 
     def reset(self, *, seed: int | None = None) -> tuple[np.ndarray, dict]:
         """
-        Start (or restart) the SUMO simulation and return the initial observation.
+        Запускает (или перезапускает) симуляцию SUMO и возвращает начальное наблюдение.
 
-        Returns
+        Возвращает
         -------
         obs : np.ndarray
-            Flat float32 observation vector.
+            Плоский float32 вектор наблюдения.
         info : dict
-            ``tls_ids``, ``tls_phases``, ``multimodal`` flag.
+            ``tls_ids``, ``tls_phases``, флаг ``multimodal``.
         """
         self.close()
 
@@ -216,14 +216,14 @@ class KaliningradTrafficEnv:
         actions: dict[str, int],
     ) -> tuple[np.ndarray, float, bool, bool, StepInfo]:
         """
-        Apply traffic-light actions and advance the simulation.
+        Применяет действия над светофорами и продвигает симуляцию.
 
-        Parameters
+        Параметры
         ----------
         actions : dict[str, int]
-            ``{tls_id: phase_index}`` for every controlled intersection.
+            ``{tls_id: phase_index}`` для каждого управляемого перекрёстка.
 
-        Returns
+        Возвращает
         -------
         obs, reward, terminated, truncated, info
         """
@@ -242,7 +242,7 @@ class KaliningradTrafficEnv:
         return obs, reward, terminated, False, info
 
     def close(self) -> None:
-        """Disconnect TraCI and terminate the SUMO subprocess."""
+        """Отключает TraCI и завершает подпроцесс SUMO."""
         try:
             self._traci.close()
         except Exception:
@@ -256,28 +256,28 @@ class KaliningradTrafficEnv:
             self._process = None
 
     def collect_episode_metrics(self) -> EpisodeMetrics:
-        """Return aggregated episode metrics for the Database module."""
+        """Возвращает агрегированные метрики эпизода для модуля Database."""
         return self._metrics.summarise()
 
     # ------------------------------------------------------------------
-    # Observation  (multimodal: cars + PT separated)
+    # Наблюдение (мультимодальное: легковые + ОТ раздельно)
     # ------------------------------------------------------------------
 
     def _get_observation(self) -> np.ndarray:
         """
-        Build a flat, normalised observation vector for all controlled TLS.
+        Строит плоский нормализованный вектор наблюдения для всех управляемых TLS.
 
-        Layout per intersection (all values ∈ [0, 1])::
+        Структура на одно пересечение (все значения ∈ [0, 1])::
 
-            [q_car_0…q_car_N,   queue lengths – cars only
-             q_pt_0 …q_pt_N,    queue lengths – buses + trams
-             w_car_0…w_car_N,   waiting time – cars only
-             w_pt_0 …w_pt_N,    waiting time – buses + trams
+            [q_car_0…q_car_N,   длины очередей – только легковые
+             q_pt_0 …q_pt_N,    длины очередей – автобусы + трамваи
+             w_car_0…w_car_N,   время ожидания – только легковые
+             w_pt_0 …w_pt_N,    время ожидания – автобусы + трамваи
              phase_oh_0…phase_oh_P]
 
-        Separating car and PT queues lets the agent learn TSP behaviour:
-        when the PT queue is non-zero and the car queue is low, granting
-        a green phase to the PT lane yields a higher reward.
+        Разделение очередей легковых и ОТ позволяет агенту изучать поведение TSP:
+        когда очередь ОТ ненулевая, а очередь легковых мала, назначение зелёной фазы
+        на полосу ОТ даёт более высокое вознаграждение.
         """
         parts = []
         for tls in self._tls_ids:
@@ -306,7 +306,7 @@ class KaliningradTrafficEnv:
                             q_car[i] += 1.0
                         w_car[i] += wait
 
-            # Normalise and pad to fixed length
+            # Нормализация и дополнение до фиксированной длины
             parts.extend([
                 _pad(np.clip(q_car / MAX_QUEUE_LENGTH, 0, 1), MAX_LANES_PER_TLS),
                 _pad(np.clip(q_pt  / MAX_QUEUE_LENGTH, 0, 1), MAX_LANES_PER_TLS),
@@ -314,7 +314,7 @@ class KaliningradTrafficEnv:
                 _pad(np.clip(w_pt  / MAX_WAITING_TIME, 0, 1), MAX_LANES_PER_TLS),
             ])
 
-            # One-hot phase encoding
+            # One-hot кодировка фазы
             phase_oh = np.zeros(n_phases, dtype=np.float32)
             phase_oh[cur_phase] = 1.0
             parts.append(phase_oh)
@@ -322,32 +322,32 @@ class KaliningradTrafficEnv:
         return np.concatenate(parts).astype(np.float32)
 
     def _obs_size(self) -> int:
-        """Total length of the flat observation vector."""
-        # 4 lane-feature groups (q_car, q_pt, w_car, w_pt) + one-hot phases
+        """Полная длина плоского вектора наблюдения."""
+        # 4 группы признаков полос (q_car, q_pt, w_car, w_pt) + one-hot фазы
         per_tls = 4 * MAX_LANES_PER_TLS
         phases  = sum(self._tls_phases.values())
         return len(self._tls_ids) * per_tls + phases
 
     # ------------------------------------------------------------------
-    # Reward  (with TSP shaping)
+    # Вознаграждение (с TSP-формированием)
     # ------------------------------------------------------------------
 
     def _compute_reward(self) -> tuple[float, StepInfo]:
         """
-        Compute the shaped reward including optional Transit Signal Priority.
+        Вычисляет формированное вознаграждение, включая опциональный приоритет транзита.
 
-        Base reward
+        Базовое вознаграждение
         -----------
         r_base = w_wait × ΔW_all + w_queue × ΔQ_total + w_tp × T
 
-        TSP penalty
+        Штраф TSP
         -----------
-        For every public-transport vehicle whose accumulated waiting time
-        exceeds TSP_THRESHOLD, an extra penalty is added proportional to the
-        excess wait.  The penalty weight differs for buses and trams
-        (trams are heavier: longer body, more passengers, harder to reroute).
+        Для каждого ТС общественного транспорта, чьё накопленное время ожидания
+        превышает TSP_THRESHOLD, добавляется дополнительный штраф, пропорциональный
+        превышению. Вес штрафа различается для автобусов и трамваев
+        (трамваи имеют больший вес: длиннее, больше пассажиров, сложнее перенаправить).
 
-        Returns
+        Возвращает
         -------
         reward : float
         info : StepInfo
@@ -401,16 +401,16 @@ class KaliningradTrafficEnv:
         return reward, info
 
     # ------------------------------------------------------------------
-    # Traffic light control helpers
+    # Вспомогательные методы управления светофорами
     # ------------------------------------------------------------------
 
     def _apply_yellow_transitions(self, actions: dict[str, int]) -> None:
         """
-        Insert yellow phases where the agent switches to a different phase.
+        Вставляет жёлтые фазы, когда агент переключается на другую фазу.
 
-        The yellow state string is synthesised by replacing G/g with y in the
-        current phase state, which prevents conflicting green phases from
-        appearing simultaneously and avoids SUMO collision artefacts.
+        Строка жёлтого состояния синтезируется заменой G/g на y в текущем
+        состоянии фазы, что предотвращает одновременное появление конфликтующих
+        зелёных фаз и избегает артефактов столкновений в SUMO.
         """
         for tls, target_phase in actions.items():
             cur_phase = self._traci.trafficlight.getPhase(tls)
@@ -425,16 +425,16 @@ class KaliningradTrafficEnv:
                 self._sim_step += 1
 
     def _apply_green_phases(self, actions: dict[str, int]) -> None:
-        """Set the chosen green phase on each controlled intersection."""
+        """Устанавливает выбранную зелёную фазу на каждом управляемом пересечении."""
         for tls, phase in actions.items():
             self._traci.trafficlight.setPhase(tls, phase)
 
     # ------------------------------------------------------------------
-    # SUMO process management
+    # Управление процессом SUMO
     # ------------------------------------------------------------------
 
     def _launch_sumo(self) -> None:
-        """Start the SUMO binary as a background subprocess."""
+        """Запускает бинарный файл SUMO как фоновый подпроцесс."""
         binary_name = "sumo-gui" if self._use_gui else "sumo"
         binary      = find_binary(binary_name, self._sumo_home)
         cmd = [
@@ -453,28 +453,27 @@ class KaliningradTrafficEnv:
         time.sleep(1.0)
 
     # ------------------------------------------------------------------
-    # Static helpers
+    # Статические вспомогательные методы
     # ------------------------------------------------------------------
 
     @staticmethod
     def _import_traci():
-        """Import the TraCI module or abort with a helpful message."""
+        """Импортирует модуль TraCI или завершает работу с понятным сообщением."""
         try:
             import traci  # type: ignore
             return traci
         except ImportError:
-            print("[x] Cannot import 'traci'.")
-            print("    Add SUMO tools to PYTHONPATH:")
+            print("[x] Не удалось импортировать 'traci'.")
+            print("    Добавьте инструменты SUMO в PYTHONPATH:")
             print("      export PYTHONPATH=$SUMO_HOME/tools:$PYTHONPATH")
             sys.exit(1)
 
 
 # ---------------------------------------------------------------------------
-# Utility
+# Утилита
 # ---------------------------------------------------------------------------
 
 def _pad(arr: np.ndarray, length: int) -> np.ndarray:
-    """Zero-pad or truncate *arr* to exactly *length* elements."""
+    """Дополняет нулями или обрезает *arr* до точной длины *length*."""
     if len(arr) >= length:
         return arr[:length]
-    return np.pad(arr, (0, length - len(arr)))
